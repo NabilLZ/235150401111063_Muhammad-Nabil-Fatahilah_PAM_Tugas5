@@ -1,63 +1,99 @@
-package com.filkom.mycv2.screen
+package com.filkom.mycv2
 
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Button
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
+import androidx.compose.foundation.layout.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun Login(onLogin: () -> Unit, onDaftar:()-> Unit)
-{
-    Column (
+fun LoginScreen(
+    onNavigateToDetail: (nim: String, nama: String) -> Unit,
+    onNavigateToRegister: () -> Unit
+) {
+    var nimInput by remember { mutableStateOf("235150401111063") }
+    var namaInput by remember { mutableStateOf("Muhammad Nabil Fatahilah") }
+
+    Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(30.dp)
+            .padding(24.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
     ) {
-        Text(text = "LOGIN")
-        OutlinedTextField(
-            value = "email",
-            onValueChange = {},
-            label = { Text("email") },
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(vertical = 10.dp)
-        )
-        OutlinedTextField(
-            value = "passwd",
-            onValueChange = { },
-            label = { Text("password") },
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(vertical = 10.dp)
-        )
+        Text(
+            "Halaman Login CV",
+            style = MaterialTheme.typography.headlineLarge,
 
-        Button (
-            modifier = Modifier
-                .align(Alignment.CenterHorizontally)
-                .padding(vertical = 10.dp),
-            onClick = {onLogin})
-        {
-            Text("LOGIN")
-        }
+            fontFamily = FontFamily.SansSerif,
+            fontWeight = FontWeight.Bold,
+            color = MaterialTheme.colorScheme.primary
+        )
+        Spacer(modifier = Modifier.height(32.dp))
+
+
+        OutlinedTextField(
+            value = nimInput,
+            onValueChange = { nimInput = it },
+            label = { Text("NIM") },
+            modifier = Modifier.fillMaxWidth(),
+
+            colors = TextFieldDefaults.colors(
+                focusedIndicatorColor = MaterialTheme.colorScheme.primary,
+                focusedLabelColor = MaterialTheme.colorScheme.primary,
+            )
+        )
+        Spacer(modifier = Modifier.height(16.dp))
+
+
+        OutlinedTextField(
+            value = namaInput,
+            onValueChange = { namaInput = it },
+            label = { Text("Nama") },
+            modifier = Modifier.fillMaxWidth(),
+
+            colors = TextFieldDefaults.colors(
+                focusedIndicatorColor = MaterialTheme.colorScheme.primary,
+                focusedLabelColor = MaterialTheme.colorScheme.primary,
+            )
+        )
+        Spacer(modifier = Modifier.height(24.dp))
+
+
         Button(
-            modifier = Modifier.align(Alignment.CenterHorizontally),
-            onClick = {onDaftar})
-        {
-            Text("DAFTAR")
+            onClick = {
+                onNavigateToDetail(nimInput, namaInput)
+            },
+            modifier = Modifier.fillMaxWidth(),
+            enabled = nimInput.isNotBlank() && namaInput.isNotBlank(),
+
+            colors = ButtonDefaults.buttonColors(
+                containerColor = MaterialTheme.colorScheme.primary,
+                contentColor = MaterialTheme.colorScheme.onPrimary // Warna teks di atas warna primer (biasanya putih)
+            )
+        ) {
+            Text(
+                "Login",
+
+                fontWeight = FontWeight.SemiBold
+            )
+        }
+        Spacer(modifier = Modifier.height(16.dp))
+
+
+        OutlinedButton(
+            onClick = onNavigateToRegister,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text(
+                "Daftar",
+
+                fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.primary
+            )
         }
     }
-}
-
-@Preview
-@Composable
-fun loginPreview() {
-    Login({},{})
 }

@@ -1,66 +1,41 @@
-package com.filkom.mycv2
+// Pastikan package sesuai dengan proyek Anda
+package com.filkom.mycv2.screen
 
 import androidx.compose.foundation.layout.*
-import androidx.compose.material3.*
+import androidx.compose.material3.Button
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.navigation.NavController
 
 @Composable
-fun DetailScreen(
-    nim: String,
-    nama: String,
-    onNavigateToRegister: () -> Unit
-) {
+fun DetailScreen(navController: NavController, nim: String, nama: String, email: String) {
     Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(24.dp),
+        modifier = Modifier.fillMaxSize().padding(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        Text(
-            "Halaman Detail CV",
-            style = MaterialTheme.typography.headlineLarge,
+        // Informasi Pengguna
+        Text("Muhammad Nabil Fatahilah", fontSize = 18.sp, fontWeight = FontWeight.Bold)
+        Text("NIM: 235150401111063", fontSize = 16.sp)
+        Spacer(modifier = Modifier.height(48.dp))
 
-            fontFamily = FontFamily.SansSerif,
-            fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.primary
-        )
-        Spacer(modifier = Modifier.height(24.dp))
-
-
-        Text(
-            "Selamat Datang!",
-            style = MaterialTheme.typography.titleLarge,
-
-            fontWeight = FontWeight.SemiBold,
-            color = MaterialTheme.colorScheme.secondary // Menggunakan warna sekunder untuk variasi
-        )
-        Spacer(modifier = Modifier.height(16.dp))
-        Text("NIM: $nim", style = MaterialTheme.typography.bodyLarge)
-        Text("Nama: $nama", style = MaterialTheme.typography.bodyLarge)
-
-        Spacer(modifier = Modifier.height(32.dp))
-
+        Text("Selamat Datang!", fontSize = 24.sp, modifier = Modifier.padding(bottom = 24.dp))
+        Text("NIM: $nim", fontSize = 20.sp, modifier = Modifier.padding(bottom = 8.dp))
+        Text("Nama: $nama", fontSize = 20.sp, modifier = Modifier.padding(bottom = 8.dp))
+        Text("Email: $email", fontSize = 20.sp, modifier = Modifier.padding(bottom = 32.dp))
 
         Button(
-            onClick = onNavigateToRegister,
-            modifier = Modifier.fillMaxWidth(),
-
-            colors = ButtonDefaults.buttonColors(
-                containerColor = MaterialTheme.colorScheme.primary,
-                contentColor = MaterialTheme.colorScheme.onPrimary
-            )
+            onClick = {
+                navController.popBackStack("login_screen", inclusive = false)
+            },
+            modifier = Modifier.fillMaxWidth()
         ) {
-            Text(
-                "Daftar Akun Baru",
-
-                fontWeight = FontWeight.SemiBold
-            )
+            Text("LOGOUT")
         }
     }
 }
